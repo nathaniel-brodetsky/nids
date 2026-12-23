@@ -4,8 +4,11 @@ LDLIBS  := -lm
 B       := build
 HEADERS := $(wildcard src/*.h tools/*.h)
 
+FRAME := tools/frame.c src/pcapw.c
+test_decode_SRC := tests/test_decode.c $(FRAME) src/decode.c
+
 PROGS :=
-TESTS :=
+TESTS := test_decode
 
 .PHONY: all test clean
 all: $(PROGS:%=$(B)/%)

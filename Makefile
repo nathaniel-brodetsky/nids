@@ -4,10 +4,12 @@ LDLIBS  := -lm
 B       := build
 HEADERS := $(wildcard src/*.h tools/*.h)
 
+DETECT := src/detect.c src/table.c src/beacon.c src/decode.c
 FRAME := tools/frame.c src/pcapw.c
 test_decode_SRC := tests/test_decode.c $(FRAME) src/decode.c
+rhythm_eval_SRC := tools/rhythm_eval.c src/beacon.c src/table.c
 
-PROGS :=
+PROGS := rhythm_eval
 TESTS := test_decode
 
 .PHONY: all test clean
